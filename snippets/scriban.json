@@ -1,0 +1,205 @@
+{
+  "If Statement": {
+    "prefix": "if",
+    "body": [
+      "{{ if ${1:condition} }}",
+      "  $0",
+      "{{ end }}"
+    ],
+    "description": "Scriban if/end block"
+  },
+  "If/Else Statement": {
+    "prefix": "ife",
+    "body": [
+      "{{ if ${1:condition} }}",
+      "  $2",
+      "{{ else }}",
+      "  $0",
+      "{{ end }}"
+    ],
+    "description": "Scriban if/else/end block"
+  },
+  "If/Else If/Else": {
+    "prefix": "ifeif",
+    "body": [
+      "{{ if ${1:condition1} }}",
+      "  $2",
+      "{{ else if ${3:condition2} }}",
+      "  $4",
+      "{{ else }}",
+      "  $0",
+      "{{ end }}"
+    ],
+    "description": "Scriban if/else if/else/end block"
+  },
+  "For Loop": {
+    "prefix": "for",
+    "body": [
+      "{{ for ${1:item} in ${2:collection} }}",
+      "  $0",
+      "{{ end }}"
+    ],
+    "description": "Scriban for/in loop"
+  },
+  "For Loop with Limit": {
+    "prefix": "forl",
+    "body": [
+      "{{ for ${1:item} in ${2:collection} limit:${3:10} }}",
+      "  $0",
+      "{{ end }}"
+    ],
+    "description": "Scriban for loop with limit"
+  },
+  "For Loop with Range": {
+    "prefix": "forr",
+    "body": [
+      "{{ for ${1:i} in ${2:0}..${3:10} }}",
+      "  $0",
+      "{{ end }}"
+    ],
+    "description": "Scriban for loop with range"
+  },
+  "While Loop": {
+    "prefix": "while",
+    "body": [
+      "{{ while ${1:condition} }}",
+      "  $0",
+      "{{ end }}"
+    ],
+    "description": "Scriban while loop"
+  },
+  "Case/When": {
+    "prefix": "case",
+    "body": [
+      "{{ case ${1:variable} }}",
+      "  {{ when ${2:value1} }}",
+      "    $3",
+      "  {{ when ${4:value2} }}",
+      "    $0",
+      "{{ end }}"
+    ],
+    "description": "Scriban case/when block"
+  },
+  "Function": {
+    "prefix": "func",
+    "body": [
+      "{{ func ${1:name}(${2:params}) }}",
+      "  $0",
+      "{{ end }}"
+    ],
+    "description": "Scriban function definition"
+  },
+  "Inline Function": {
+    "prefix": "funci",
+    "body": [
+      "{{ ${1:name}(${2:x}, ${3:y}) = ${0:expression} }}"
+    ],
+    "description": "Scriban inline function"
+  },
+  "Capture": {
+    "prefix": "capture",
+    "body": [
+      "{{ capture ${1:variable} }}",
+      "  $0",
+      "{{ end }}"
+    ],
+    "description": "Scriban capture block"
+  },
+  "With": {
+    "prefix": "with",
+    "body": [
+      "{{ with ${1:object} }}",
+      "  $0",
+      "{{ end }}"
+    ],
+    "description": "Scriban with block"
+  },
+  "Wrap": {
+    "prefix": "wrap",
+    "body": [
+      "{{ wrap ${1:function} ${2:args} }}",
+      "  $0",
+      "{{ end }}"
+    ],
+    "description": "Scriban wrap block"
+  },
+  "Include": {
+    "prefix": "inc",
+    "body": [
+      "{{ include '${1:template.html}' }}"
+    ],
+    "description": "Scriban include"
+  },
+  "Expression": {
+    "prefix": "{{",
+    "body": [
+      "{{ ${0} }}"
+    ],
+    "description": "Scriban expression block"
+  },
+  "Expression (strip whitespace)": {
+    "prefix": "{{-",
+    "body": [
+      "{{- ${0} -}}"
+    ],
+    "description": "Scriban expression with whitespace stripping"
+  },
+  "Table Row": {
+    "prefix": "tablerow",
+    "body": [
+      "{{ tablerow ${1:item} in ${2:collection} cols:${3:3} }}",
+      "  $0",
+      "{{ end }}"
+    ],
+    "description": "Scriban tablerow loop"
+  },
+  "Pipe": {
+    "prefix": "pipe",
+    "body": [
+      "| ${1:string}.${0:function}"
+    ],
+    "description": "Scriban pipe operator"
+  },
+  "String Upcase": {
+    "prefix": "sup",
+    "body": [
+      "| string.upcase"
+    ],
+    "description": "Pipe to string.upcase"
+  },
+  "String Capitalize": {
+    "prefix": "scap",
+    "body": [
+      "| string.capitalize"
+    ],
+    "description": "Pipe to string.capitalize"
+  },
+  "Array Join": {
+    "prefix": "ajoin",
+    "body": [
+      "| array.join '${1:, }'"
+    ],
+    "description": "Pipe to array.join"
+  },
+  "Date Format": {
+    "prefix": "dfmt",
+    "body": [
+      "| date.to_string '${1:%Y-%m-%d}'"
+    ],
+    "description": "Pipe to date.to_string"
+  },
+  "Comment": {
+    "prefix": "##",
+    "body": [
+      "{{ ## ${0:comment} ## }}"
+    ],
+    "description": "Scriban block comment"
+  },
+  "Escape Block": {
+    "prefix": "esc",
+    "body": [
+      "{%{${0}}%}"
+    ],
+    "description": "Scriban escape block (raw output)"
+  }
+}

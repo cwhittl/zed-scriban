@@ -1,0 +1,7 @@
+/target
+*.wasm
+node_modules/
+.DS_Store
+tree-sitter-scriban/
+grammars/
+.build/

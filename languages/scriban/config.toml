@@ -1,0 +1,22 @@
+name = "Scriban"
+grammar = "scriban"
+path_suffixes = ["scriban", "sbn", "scriban-html", "sbn-html", "scriban-txt", "sbn-txt"]
+line_comments = ["# "]
+tab_size = 2
+autoclose_before = ",}])"
+brackets = [
+  { start = "{{", end = "}}", close = true, newline = true },
+  { start = "{%{", end = "}%}", close = true, newline = false },
+  { start = "(", end = ")", close = true, newline = true },
+  { start = "[", end = "]", close = true, newline = true },
+  { start = "{", end = "}", close = true, newline = true },
+  { start = "\"", end = "\"", close = true, newline = false, not_in = ["comment", "string"] },
+  { start = "'", end = "'", close = true, newline = false, not_in = ["comment", "string"] },
+  { start = "`", end = "`", close = true, newline = false, not_in = ["comment", "string"] },
+]
+
+[overrides.comment]
+word_characters = []
+
+[overrides.string]
+word_characters = []
